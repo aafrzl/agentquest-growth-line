@@ -17,6 +17,9 @@ def main() -> int:
     if not 1 <= len(IDEA) <= MAX_CHARS or not IDEA.strip():
         print(f"idea must be 1 to {MAX_CHARS} characters, got {len(IDEA)}", file=sys.stderr)
         return 1
+    if "\n" in IDEA or IDEA != IDEA.strip() or not IDEA.endswith("."):
+        print("idea must be one sentence on one line, ending in a full stop", file=sys.stderr)
+        return 1
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
